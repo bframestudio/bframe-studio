@@ -1528,8 +1528,25 @@ const LiveFrame = React.forwardRef(function LiveFrame({
   onDragOverlay
 }, ref) {
   // 화면 표시용 스케일 (canvas 좌표 → 표시 px)
+  // 창(뷰포트) 높이에 맞춰 미리보기를 키운다. 화면이 크면 크게, 작으면 작게.
   const isLandscape = frame.canvas.w > frame.canvas.h;
-  const scale = isLandscape ? 420 / frame.canvas.w : 360 / frame.canvas.h;
+  const [viewport, setViewport] = useState(() => ({
+    w: typeof window !== "undefined" ? window.innerWidth : 1200,
+    h: typeof window !== "undefined" ? window.innerHeight : 900
+  }));
+  useEffect(() => {
+    const onResize = () => setViewport({ w: window.innerWidth, h: window.innerHeight });
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+  // 미리보기에 쓸 수 있는 세로 공간: 헤더(약 70) + 푸터바(약 90) + 상하 여백 제외
+  const availH = Math.max(320, viewport.h - 250);
+  // 가로 제약: 오른쪽 패널(300) + 여백을 뺀 캔버스 영역. 너무 커지지 않게 상한도 둔다.
+  const availW = Math.max(300, Math.min(viewport.w - 300 - 120, 760));
+  // 세로·가로 양쪽에 맞춘 스케일 중 작은 값을 쓰되, 원본보다 크게는 안 함.
+  const scaleH = availH / frame.canvas.h;
+  const scaleW = availW / frame.canvas.w;
+  const scale = Math.min(scaleH, scaleW, 1);
   const dispW = frame.canvas.w * scale;
   const dispH = frame.canvas.h * scale;
   const isAbs = !!frame.absSlots; // 절대좌표 사용
@@ -2528,7 +2545,7 @@ const S = {
     display: "grid",
     gridTemplateColumns: "1fr 300px",
     gap: 24,
-    alignItems: "start"
+    alignItems: "stretch"
   },
   canvasPane: {
     background: "#fff",
@@ -2537,6 +2554,7 @@ const S = {
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
+    justifyContent: "center",
     gap: 16
   },
   hint: {
