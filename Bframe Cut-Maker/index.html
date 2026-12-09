@@ -1280,14 +1280,14 @@ function FrameStep({
   }, photoFrames.map(renderCard)), /*#__PURE__*/React.createElement("div", {
     style: {
       ...S.groupTitle,
-      marginTop: 28
+      marginTop: 14
     }
   }, "2장 프레임"), /*#__PURE__*/React.createElement("div", {
     style: S.frameGrid
   }, stripFrames.map(renderCard)), /*#__PURE__*/React.createElement("div", {
     style: {
       ...S.groupTitle,
-      marginTop: 28
+      marginTop: 14
     }
   }, "증명사진 · 프로필"), /*#__PURE__*/React.createElement("div", {
     style: S.frameGrid
@@ -1297,8 +1297,8 @@ function FrameThumbnail({
   frame
 }) {
   // 고정 높이 영역(thumbBox) 안에서 프레임 비율 유지하며 크기 산정
-  const MAXW = 96,
-    MAXH = 120;
+  const MAXW = 82,
+    MAXH = 86;
   const CW = frame.canvas.w,
     CH = frame.canvas.h;
   const ratio = CW / CH;
@@ -2478,18 +2478,18 @@ const S = {
   body: {
     maxWidth: 1320,
     margin: "0 auto",
-    padding: 24
+    padding: "16px 24px"
   },
   centerCol: {
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
-    gap: 8
+    gap: 2
   },
   h2: {
-    fontSize: 24,
+    fontSize: 20,
     fontWeight: 800,
-    margin: "12px 0 0"
+    margin: "6px 0 2px"
   },
   sub: {
     color: "#888",
@@ -2498,8 +2498,8 @@ const S = {
   },
   frameGrid: {
     display: "flex",
-    gap: 20,
-    marginBottom: 32,
+    gap: 16,
+    marginBottom: 14,
     flexWrap: "wrap",
     justifyContent: "center"
   },
@@ -2507,17 +2507,17 @@ const S = {
     background: "#fff",
     border: "2px solid #E5E5E5",
     borderRadius: 14,
-    padding: 18,
+    padding: 12,
     cursor: "pointer",
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
-    gap: 8,
+    gap: 6,
     transition: "all .15s",
-    minWidth: 140
+    minWidth: 128
   },
   thumbBox: {
-    height: 120,
+    height: 86,
     display: "flex",
     alignItems: "center",
     justifyContent: "center"
@@ -2540,7 +2540,7 @@ const S = {
     fontWeight: 700,
     color: BRAND_DARK,
     alignSelf: "center",
-    marginBottom: 12,
+    marginBottom: 6,
     letterSpacing: 0.5
   },
   editLayout: {
