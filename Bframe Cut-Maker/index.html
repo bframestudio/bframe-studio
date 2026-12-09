@@ -1543,12 +1543,12 @@ const LiveFrame = React.forwardRef(function LiveFrame({
   // 헤더(~60) + 푸터바(~90) + body 상하 패딩(48) + canvasPane 패딩(56) + hint/여유(~36)
   // 를 모두 빼서, 세로가 긴 프레임도 화면을 넘지 않아 스크롤이 생기지 않게 한다.
   const availH = Math.max(300, viewport.h - 330);
-  // 가로 제약: 오른쪽 패널(300) + 여백을 뺀 캔버스 영역.
-  const availW = Math.max(300, Math.min(viewport.w - 300 - 90, 1100));
-  // 세로·가로 양쪽에 맞춘 스케일 중 작은 값을 쓰되, 원본보다 크게는 안 함.
+  // 가로 제약: 오른쪽 패널(300) + 여백을 뺀 캔버스 영역. 큰 화면에서 더 크게 보이도록 상한 확대.
+  const availW = Math.max(300, Math.min(viewport.w - 300 - 90, 1600));
+  // 세로·가로 양쪽에 맞춘 스케일 중 작은 값. 큰 화면에선 원본보다 최대 1.5배까지 확대 허용.
   const scaleH = availH / frame.canvas.h;
   const scaleW = availW / frame.canvas.w;
-  const scale = Math.min(scaleH, scaleW, 1);
+  const scale = Math.min(scaleH, scaleW, 1.5);
   const dispW = frame.canvas.w * scale;
   const dispH = frame.canvas.h * scale;
   const isAbs = !!frame.absSlots; // 절대좌표 사용
